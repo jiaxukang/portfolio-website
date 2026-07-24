@@ -1,24 +1,41 @@
-import React from 'react'
-import './nav.css'
-import {AiOutlineHome} from "react-icons/ai"
-import {AiOutlineUser} from "react-icons/ai"
-import {BiBook} from "react-icons/bi"
-import {RiServiceLine} from "react-icons/ri"
-import {BiMessageSquareDetail} from "react-icons/bi"
-import { useState } from 'react'
+import { useState } from 'react';
+import { AiOutlineHome, AiOutlineUser } from 'react-icons/ai';
+import { BiBook, BiMessageSquareDetail } from 'react-icons/bi';
+import { RiServiceLine } from 'react-icons/ri';
 
+const links = [
+  { href: '#header', icon: <AiOutlineHome />, label: 'Home' },
+  { href: '#about', icon: <AiOutlineUser />, label: 'About' },
+  { href: '#experience', icon: <BiBook />, label: 'Experience' },
+  { href: '#service', icon: <RiServiceLine />, label: 'Services' },
+  { href: '#contact', icon: <BiMessageSquareDetail />, label: 'Contact' },
+];
 
 const Nav = () => {
-  const [activeNav, setActiveNav] = useState("#header")
-  return (
-    <nav>
-      <a href="#header" onClick = {()=> setActiveNav("#header")} className={activeNav === "#header" ? "active" : ""}><AiOutlineHome/></a>
-      <a href="#about" onClick = {()=> setActiveNav("#about")} className={activeNav === "#about" ? "active" : ""}><AiOutlineUser/></a>
-      <a href="#experience" onClick = {()=> setActiveNav("#experience")} className={activeNav === "#experience" ? "active" : ""}><BiBook/></a>
-      <a href="#service" onClick = {()=> setActiveNav("#service")} className={activeNav === "#service" ? "active" : ""}><RiServiceLine/></a>
-      <a href="#contact" onClick = {()=> setActiveNav("#contact")} className={activeNav === "#contact" ? "active" : ""}><BiMessageSquareDetail/></a> 
-    </nav>
-  )
-}
+  const [activeNav, setActiveNav] = useState('#header');
 
-export default Nav
+  return (
+    <nav className="fixed bottom-8 left-1/2 z-20 flex -translate-x-1/2 gap-2 rounded-full border border-cyan/15 bg-space-base/50 px-6 py-3 shadow-card backdrop-blur-xl">
+      {links.map(({ href, icon, label }) => {
+        const active = activeNav === href;
+        return (
+          <a
+            key={href}
+            href={href}
+            aria-label={label}
+            onClick={() => setActiveNav(href)}
+            className={`flex rounded-full p-3 text-lg transition-all duration-300 ${
+              active
+                ? 'bg-brand-gradient text-space-base shadow-glow-sm'
+                : 'text-ink-muted hover:bg-cyan/10 hover:text-cyan hover:drop-shadow-[0_0_6px_rgba(34,211,238,0.7)]'
+            }`}
+          >
+            {icon}
+          </a>
+        );
+      })}
+    </nav>
+  );
+};
+
+export default Nav;

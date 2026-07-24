@@ -1,8 +1,10 @@
-import React, { useRef } from "react";
-import "./contact.css";
+import { useRef } from "react";
 import { MdOutlineEmail } from "react-icons/md";
 import { TbBrandWechat } from "react-icons/tb";
 import emailjs from "@emailjs/browser";
+
+const inputClass =
+  "w-full rounded-xl border border-cyan/15 bg-space-raised/60 p-4 text-ink-primary placeholder:text-ink-muted backdrop-blur-md transition-all duration-300 focus:border-cyan focus:shadow-glow-sm";
 
 const Contact = () => {
   const form = useRef();
@@ -29,48 +31,60 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact">
-      <h5>Get In Touch</h5>
-      <h2>Contact Me</h2>
-      <div className="container contact__container">
-        <div className="contact__options">
-          <article className="contact__option">
-            <MdOutlineEmail className="contact__option-icon" />
-            <h4>Email</h4>
-            <h5>kangjiaxu0605@gmail.com</h5>
-            <a href="mailto:kangjiaxu0605@gmail.com" target="_blank" rel="noreferrer">
+    <section id="contact" className="section-shell">
+      <div className="section-heading">
+        <h5>Get In Touch</h5>
+        <h2 className="text-gradient">Contact Me</h2>
+      </div>
+      <div className="grid grid-cols-[1fr_1.5fr] items-start gap-10 max-lg:grid-cols-1">
+        <div className="flex flex-col gap-4 max-lg:flex-row max-sm:flex-col">
+          <article className="glass-card glass-card-hover flex-1 p-6 text-center">
+            <MdOutlineEmail className="mx-auto text-2xl text-cyan drop-shadow-[0_0_8px_rgba(34,211,238,0.6)]" />
+            <h4 className="mt-3 font-display">Email</h4>
+            <h5 className="mt-1 break-all text-sm text-ink-muted">
+              kangjiaxu0605@gmail.com
+            </h5>
+            <a
+              href="mailto:kangjiaxu0605@gmail.com"
+              target="_blank"
+              rel="noreferrer"
+              className="mt-3 inline-block text-sm text-cyan hover:text-violet"
+            >
               Send a message
             </a>
           </article>
-          <article className="contact__option">
-            <TbBrandWechat className="contact__option-icon" />
-            <h4>Wechat</h4>
-            <h5>5445101</h5>
-            <span className="contact__option-cta">
+          <article className="glass-card glass-card-hover flex-1 p-6 text-center">
+            <TbBrandWechat className="mx-auto text-2xl text-cyan drop-shadow-[0_0_8px_rgba(34,211,238,0.6)]" />
+            <h4 className="mt-3 font-display">Wechat</h4>
+            <h5 className="mt-1 text-sm text-ink-muted">5445101</h5>
+            <span className="mt-3 inline-block text-sm text-ink-muted">
               Add me on WeChat
             </span>
           </article>
         </div>
-        <form ref={form} onSubmit={sendEmail}>
+        <form ref={form} onSubmit={sendEmail} className="flex flex-col gap-4">
           <input
             type="text"
             name="name"
             placeholder="Your Full Name"
             required
+            className={inputClass}
           />
           <input
             type="email"
             name="email"
             placeholder="Your Email address"
             required
+            className={inputClass}
           />
           <textarea
             name="message"
             rows="7"
             placeholder="Your message"
             required
+            className={`${inputClass} resize-none`}
           ></textarea>
-          <button type="submit" className="btn btn-primary">
+          <button type="submit" className="btn-neon">
             Send Message
           </button>
         </form>

@@ -1,56 +1,71 @@
-import "./about.css";
 import ME from "../../assets/me-about.jpg";
 import { FaAward } from "react-icons/fa";
 import { TbCertificate } from "react-icons/tb";
 import { CiPassport1 } from "react-icons/ci";
 
+const cards = [
+  {
+    icon: <FaAward />,
+    title: "experience",
+    lines: ["3+ Years Working Experience"],
+  },
+  {
+    icon: <TbCertificate />,
+    title: "Certification",
+    lines: ["E-Commerce with .Net Core & Angular | Udemy", "Next.js 15 & React | Udemy"],
+  },
+  {
+    icon: <TbCertificate />,
+    title: "Education",
+    lines: [
+      "Bachelor of Computer Science | University of Arizona",
+      "Master of Information Technology | UniMelb",
+    ],
+  },
+  {
+    icon: <CiPassport1 />,
+    title: "485 VISA",
+    lines: ["expires in July 2028"],
+  },
+];
+
 const About = () => {
   return (
-    <section id="about">
-      <h5>Get To Know</h5>
-      <h2>About Me</h2>
+    <section id="about" className="section-shell">
+      <div className="section-heading">
+        <h5>Get To Know</h5>
+        <h2 className="text-gradient">About Me</h2>
+      </div>
 
-      <div className="container about__container">
-        <div className="about__me">
-          <div className="about__me-image">
-            <img src={ME} alt="Felix Ken" />
+      <div className="grid grid-cols-[1fr_1.2fr] items-start gap-14 max-lg:grid-cols-1">
+        <div className="mx-auto w-full max-w-sm rounded-2xl bg-brand-gradient p-[2px] shadow-neon">
+          <div className="overflow-hidden rounded-2xl">
+            <img
+              src={ME}
+              alt="Felix Ken"
+              className="transition-transform duration-500 ease-out-expo hover:scale-105"
+            />
           </div>
         </div>
 
-        <div className="about__content">
-          <div className="about__cards">
-            <article className="about__card">
-              <FaAward className="about__icon" />
-              <h5>experience</h5>
-              <small>3+ Years Working Experience</small>
-            </article>
-            <article className="about__card">
-              <TbCertificate className="about__icon" />
-              <h5>Certification</h5>
-              <small>
-                E-Commerce with .Net Core & Angular | Udemy<br></br>
-              </small>
-              <small>Next.js 15 & React | Udemy</small>
-            </article>
-            <article className="about__card">
-              <TbCertificate className="about__icon" />
-              <h5>Education</h5>
-              <small>
-                Bachelor of Computer Science | University of Arizona
-                <br></br>
-              </small>
-              <small>
-                Master of Information Technology | UniMelb
-                <br></br>
-              </small>
-            </article>
-            <article className="about__card">
-              <CiPassport1 className="about__icon" />
-              <h5>485 VISA</h5>
-              <small>expires in July 2028</small>
-            </article>
+        <div>
+          <div className="grid grid-cols-2 gap-4 max-sm:grid-cols-1">
+            {cards.map(({ icon, title, lines }) => (
+              <article key={title} className="glass-card glass-card-hover p-5 text-center">
+                <span className="text-2xl text-cyan drop-shadow-[0_0_8px_rgba(34,211,238,0.6)]">
+                  {icon}
+                </span>
+                <h5 className="mt-2 font-display text-base">{title}</h5>
+                {lines.map((line) => (
+                  <small key={line} className="block text-xs leading-relaxed text-ink-muted">
+                    {line}
+                  </small>
+                ))}
+              </article>
+            ))}
           </div>
-          <p>
+
+          <p className="mt-6 text-ink-secondary">
             Highly motivated Full-Stack Software Engineer with 3+ years'
             experience delivering scalable applications, specialising in backend
             development, REST APIs and system integration. Skilled at
@@ -60,11 +75,11 @@ const About = () => {
             processing and recognised for adaptability, strong troubleshooting
             and problem-solving skills and the ability to quickly learn new
             technologies. Currently seeking full-stack developer roles to apply
-            expertise in <strong>Java, C#, Python, Next.js</strong> and further
+            expertise in <strong className="text-cyan">Java, C#, Python, Next.js</strong> and further
             develop technical skills.
           </p>
 
-          <a href="#contact" className="btn btn-primary">
+          <a href="#contact" className="btn-neon mt-6">
             Let's Talk
           </a>
         </div>

@@ -1,5 +1,4 @@
 import { useState } from "react";
-import "./portfolio.css";
 import { AiOutlineClose } from "react-icons/ai";
 import { BsGithub } from "react-icons/bs";
 import { IoMdOpen } from "react-icons/io";
@@ -156,30 +155,37 @@ const Portfolio = () => {
   };
 
   return (
-    <section id="portfolio">
-      <h5>My Recent Work</h5>
-      <h2>Portfolio</h2>
+    <section id="portfolio" className="section-shell">
+      <div className="section-heading">
+        <h5>My Recent Work</h5>
+        <h2 className="text-gradient">Portfolio</h2>
+      </div>
 
-      <div className="container portfolio__container">
+      <div className="grid grid-cols-3 gap-6 max-lg:grid-cols-2 max-sm:grid-cols-1">
         {portfolioData.map((project) => {
           const { id, image, title, website, demo, jug, demos, description } =
             project;
           return (
             <article
               key={id}
-              className="portfolio__item"
+              className="glass-card glass-card-hover group p-4"
               onClick={() => description && openDialog(project)}
               style={{ cursor: description ? "pointer" : "default" }}
             >
-              <div className="portfolio__item-image">
-                <img src={image} alt={title} height="200" />
+              <div className="overflow-hidden rounded-xl">
+                <img
+                  src={image}
+                  alt={title}
+                  loading="lazy"
+                  className="aspect-[4/3] transition-transform duration-500 ease-out-expo group-hover:scale-105"
+                />
               </div>
-              <h3>{title}</h3>
-              <div className="portfolio__item-cta">
+              <h3 className="mt-4 font-display text-base leading-snug">{title}</h3>
+              <div className="mt-4 flex gap-3">
                 {jug ? (
                   <a
                     href={website}
-                    className="btn"
+                    className="btn-ghost flex items-center gap-2 px-4 py-2 text-sm"
                     target="_blank"
                     rel="noreferrer"
                     onClick={(e) => e.stopPropagation()}
@@ -192,7 +198,7 @@ const Portfolio = () => {
                 {!demos ? (
                   <a
                     href={demo}
-                    className="btn btn-primary"
+                    className="btn-neon flex items-center gap-2 px-4 py-2 text-sm"
                     target="_blank"
                     rel="noreferrer"
                     onClick={(e) => e.stopPropagation()}
@@ -211,32 +217,36 @@ const Portfolio = () => {
       {/* Dialog/Modal */}
       {dialogOpen && selectedProject && (
         <div
-          className={`portfolio__dialog-overlay ${dialogOpen ? "active" : ""}`}
+          className="fixed inset-0 z-30 flex items-center justify-center bg-space-base/80 p-4 backdrop-blur-sm"
           onClick={closeDialog}
         >
           <div
-            className="portfolio__dialog"
+            className="glass-card relative w-full max-w-2xl overflow-hidden shadow-neon"
             onClick={(e) => e.stopPropagation()}
           >
-            <button className="portfolio__dialog-close" onClick={closeDialog}>
+            <button
+              className="absolute right-4 top-4 z-10 rounded-full border border-cyan/30 bg-space-base/70 p-2 text-ink-primary transition-all duration-300 hover:text-cyan hover:shadow-glow-sm"
+              onClick={closeDialog}
+              aria-label="Close"
+            >
               <AiOutlineClose />
             </button>
 
-            <div className="portfolio__dialog-image">
+            <div className="max-h-[50vh] overflow-hidden">
               <img src={selectedProject.image} alt={selectedProject.title} />
             </div>
 
-            <div className="portfolio__dialog-content">
-              <h2>{selectedProject.title}</h2>
-              <p className="portfolio__dialog-description">
+            <div className="p-6">
+              <h2 className="font-display text-2xl text-gradient">{selectedProject.title}</h2>
+              <p className="mt-3 text-sm text-ink-secondary">
                 {selectedProject.description}
               </p>
 
-              <div className="portfolio__dialog-links">
+              <div className="mt-6 flex gap-3">
                 {selectedProject.jug && (
                   <a
                     href={selectedProject.website}
-                    className="btn"
+                    className="btn-ghost flex items-center gap-2"
                     target="_blank"
                     rel="noreferrer"
                   >
@@ -246,7 +256,7 @@ const Portfolio = () => {
                 {!selectedProject.demos && (
                   <a
                     href={selectedProject.demo}
-                    className="btn btn-primary"
+                    className="btn-neon flex items-center gap-2"
                     target="_blank"
                     rel="noreferrer"
                   >

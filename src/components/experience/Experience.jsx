@@ -1,158 +1,67 @@
-import React from "react";
-import "./experience.css";
 import { BsPatchCheckFill } from "react-icons/bs";
+
+const groups = [
+  {
+    title: "Frontend Development",
+    skills: [
+      { name: "HTML/CSS", level: "Intermediate" },
+      { name: "JavaScript/TypeScript", level: "Advanced" },
+      { name: "React", level: "Intermediate" },
+      { name: "Next.js", level: "Advanced" },
+      { name: "Angular", level: "Intermediate" },
+      { name: "Vue.js", level: "Experienced" },
+      { name: "Tailwind CSS/Sass", level: "Intermediate" },
+    ],
+  },
+  {
+    title: "Backend Development",
+    skills: [
+      { name: "Java/Spring Boot", level: "Advanced" },
+      { name: "C# / .NET Core", level: "Advanced" },
+      { name: "Python/FastAPI", level: "Advanced" },
+      { name: "REST APIs", level: "Advanced" },
+      { name: "PostgreSQL/MSSQL", level: "Advanced" },
+      { name: "MySQL/Redis", level: "Intermediate" },
+      { name: "Entity Framework", level: "Intermediate" },
+      { name: "Hibernate JPA", level: "Intermediate" },
+      { name: "AWS/Azure", level: "Intermediate" },
+      { name: "Docker/Kubernetes", level: "Advanced" },
+      { name: "CI/CD/Git", level: "Advanced" },
+      { name: "Agile/Scrum", level: "Advanced" },
+    ],
+  },
+];
 
 const Experience = () => {
   return (
-    <section id="experience">
-      <h5>What Skills I Have</h5>
-      <h2>Experience</h2>
+    <section id="experience" className="section-shell">
+      <div className="section-heading">
+        <h5>What Skills I Have</h5>
+        <h2 className="text-gradient">Experience</h2>
+      </div>
 
-      <div className="container experience__container">
-        <div className="experience__frontend">
-          <h3>Frontend Development</h3>
-          <div className="experience__content">
-            <article className="experience__details">
-              <BsPatchCheckFill className="experience__details-icon" />
-              <div>
-                <h4>HTML/CSS</h4>
-                <small className="text-light"> Intermediate</small>
-              </div>
-            </article>
-            <article className="experience__details">
-              <BsPatchCheckFill className="experience__details-icon" />
-              <div>
-                <h4>JavaScript/TypeScript</h4>
-                <small className="text-light"> Advanced</small>
-              </div>
-            </article>
-            <article className="experience__details">
-              <BsPatchCheckFill className="experience__details-icon" />
-              <div>
-                <h4>React</h4>
-                <small className="text-light"> Intermediate</small>
-              </div>
-            </article>
-            <article className="experience__details">
-              <BsPatchCheckFill className="experience__details-icon" />
-              <div>
-                <h4>Next.js</h4>
-                <small className="text-light"> Advanced</small>
-              </div>
-            </article>
-            <article className="experience__details">
-              <BsPatchCheckFill className="experience__details-icon" />
-              <div>
-                <h4>Angular</h4>
-                <small className="text-light"> Intermediate</small>
-              </div>
-            </article>
-            <article className="experience__details">
-              <BsPatchCheckFill className="experience__details-icon" />
-              <div>
-                <h4>Vue.js</h4>
-                <small className="text-light"> Experienced</small>
-              </div>
-            </article>
-            <article className="experience__details">
-              <BsPatchCheckFill className="experience__details-icon" />
-              <div>
-                <h4>Tailwind CSS/Sass</h4>
-                <small className="text-light"> Intermediate</small>
-              </div>
-            </article>
+      <div className="grid grid-cols-2 gap-8 max-lg:grid-cols-1">
+        {groups.map(({ title, skills }) => (
+          <div key={title} className="glass-card p-8">
+            <h3 className="mb-6 text-center font-display text-xl text-violet">
+              {title}
+            </h3>
+            <div className="grid grid-cols-2 gap-4 max-sm:grid-cols-1">
+              {skills.map(({ name, level }) => (
+                <article
+                  key={name}
+                  className="flex gap-3 rounded-xl border border-cyan/10 bg-space-overlay/50 p-3 transition-all duration-300 hover:-translate-y-0.5 hover:border-cyan/40 hover:shadow-glow-sm"
+                >
+                  <BsPatchCheckFill className="mt-1 shrink-0 text-cyan drop-shadow-[0_0_6px_rgba(34,211,238,0.6)]" />
+                  <div>
+                    <h4 className="text-sm font-medium">{name}</h4>
+                    <small className="text-xs text-ink-muted">{level}</small>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
-        </div>
-
-        <div className="experience__backend">
-          <h3>Backend Development</h3>
-          <div className="experience__content">
-            <article className="experience__details">
-              <BsPatchCheckFill className="experience__details-icon" />
-              <div>
-                <h4>Java/Spring Boot</h4>
-                <small className="text-light"> Advanced</small>
-              </div>
-            </article>
-            <article className="experience__details">
-              <BsPatchCheckFill className="experience__details-icon" />
-              <div>
-                <h4>C# / .NET Core</h4>
-                <small className="text-light"> Advanced</small>
-              </div>
-            </article>
-            <article className="experience__details">
-              <BsPatchCheckFill className="experience__details-icon" />
-              <div>
-                <h4>Python/FastAPI</h4>
-                <small className="text-light"> Advanced</small>
-              </div>
-            </article>
-            <article className="experience__details">
-              <BsPatchCheckFill className="experience__details-icon" />
-              <div>
-                <h4>REST APIs</h4>
-                <small className="text-light"> Advanced</small>
-              </div>
-            </article>
-            <article className="experience__details">
-              <BsPatchCheckFill className="experience__details-icon" />
-              <div>
-                <h4>PostgreSQL/MSSQL</h4>
-                <small className="text-light"> Advanced</small>
-              </div>
-            </article>
-            <article className="experience__details">
-              <BsPatchCheckFill className="experience__details-icon" />
-              <div>
-                <h4>MySQL/Redis</h4>
-                <small className="text-light"> Intermediate</small>
-              </div>
-            </article>
-            <article className="experience__details">
-              <BsPatchCheckFill className="experience__details-icon" />
-              <div>
-                <h4>Entity Framework</h4>
-                <small className="text-light"> Intermediate</small>
-              </div>
-            </article>
-            <article className="experience__details">
-              <BsPatchCheckFill className="experience__details-icon" />
-              <div>
-                <h4>Hibernate JPA</h4>
-                <small className="text-light"> Intermediate</small>
-              </div>
-            </article>
-            <article className="experience__details">
-              <BsPatchCheckFill className="experience__details-icon" />
-              <div>
-                <h4>AWS/Azure</h4>
-                <small className="text-light"> Intermediate</small>
-              </div>
-            </article>
-            <article className="experience__details">
-              <BsPatchCheckFill className="experience__details-icon" />
-              <div>
-                <h4>Docker/Kubernetes</h4>
-                <small className="text-light"> Advanced</small>
-              </div>
-            </article>
-            <article className="experience__details">
-              <BsPatchCheckFill className="experience__details-icon" />
-              <div>
-                <h4>CI/CD/Git</h4>
-                <small className="text-light"> Advanced</small>
-              </div>
-            </article>
-            <article className="experience__details">
-              <BsPatchCheckFill className="experience__details-icon" />
-              <div>
-                <h4>Agile/Scrum</h4>
-                <small className="text-light"> Advanced</small>
-              </div>
-            </article>
-          </div>
-        </div>
+        ))}
       </div>
     </section>
   );
