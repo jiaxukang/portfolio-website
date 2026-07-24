@@ -44,6 +44,7 @@ const About = () => {
             <img
               src={ME}
               alt="Felix Ken"
+              loading="lazy"
               className="transition-transform duration-500 ease-out-expo hover:scale-105"
             />
           </div>

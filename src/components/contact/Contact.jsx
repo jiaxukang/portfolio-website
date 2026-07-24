@@ -69,6 +69,7 @@ const Contact = () => {
             type="text"
             name="name"
             placeholder="Your Full Name"
+            aria-label="Your Full Name"
             required
             className={inputClass}
           />
@@ -76,6 +77,7 @@ const Contact = () => {
             type="email"
             name="email"
             placeholder="Your Email address"
+            aria-label="Your Email address"
             required
             className={inputClass}
           />
@@ -83,6 +85,7 @@ const Contact = () => {
             name="message"
             rows="7"
             placeholder="Your message"
+            aria-label="Your message"
             required
             className={`${inputClass} resize-none`}
           ></textarea>

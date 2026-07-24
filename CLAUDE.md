@@ -4,14 +4,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Development Commands
 
-- `npm start` - Start development server on http://localhost:3000
-- `npm test` - Run tests in interactive watch mode  
-- `npm run build` - Build production bundle to `build/` folder
-- `npm run eject` - Eject from Create React App (one-way operation)
+- `npm run dev` - Start Vite development server
+- `npm run build` - Build production bundle to `dist/` folder
+- `npm run preview` - Preview production build locally
 
 ## Project Architecture
 
-This is a React portfolio website built with Create React App. The application follows a component-based architecture with the following structure:
+This is a React portfolio website built with Vite + React 18, styled with Tailwind CSS, animated with Framer Motion, and a React Three Fiber WebGL hero background. The application follows a component-based architecture with the following structure:
 
 ### Main Application Flow
 - `src/index.js` - Entry point that renders the App component

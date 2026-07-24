@@ -64,6 +64,11 @@
     object-fit: cover;
   }
 
+  :focus-visible {
+    outline: 2px solid theme('colors.cyan.DEFAULT');
+    outline-offset: 2px;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
