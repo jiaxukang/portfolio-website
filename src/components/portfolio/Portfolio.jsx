@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { Reveal, RevealGroup } from "../common/Reveal";
 import { AiOutlineClose } from "react-icons/ai";
 import { BsGithub } from "react-icons/bs";
 import { IoMdOpen } from "react-icons/io";
@@ -161,14 +163,14 @@ const Portfolio = () => {
         <h2 className="text-gradient">Portfolio</h2>
       </div>
 
-      <div className="grid grid-cols-3 gap-6 max-lg:grid-cols-2 max-sm:grid-cols-1">
+      <RevealGroup className="grid grid-cols-3 gap-6 max-lg:grid-cols-2 max-sm:grid-cols-1">
         {portfolioData.map((project) => {
           const { id, image, title, website, demo, jug, demos, description } =
             project;
           return (
+            <Reveal key={id}>
             <article
-              key={id}
-              className="glass-card glass-card-hover group p-4"
+              className="glass-card glass-card-hover group h-full p-4"
               onClick={() => description && openDialog(project)}
               style={{ cursor: description ? "pointer" : "default" }}
             >
@@ -210,19 +212,28 @@ const Portfolio = () => {
                 )}
               </div>
             </article>
+            </Reveal>
           );
         })}
-      </div>
+      </RevealGroup>
 
       {/* Dialog/Modal */}
+      <AnimatePresence>
       {dialogOpen && selectedProject && (
-        <div
+        <motion.div
           className="fixed inset-0 z-30 flex items-center justify-center bg-space-base/80 p-4 backdrop-blur-sm"
           onClick={closeDialog}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
         >
-          <div
+          <motion.div
             className="glass-card relative w-full max-w-2xl overflow-hidden shadow-neon"
             onClick={(e) => e.stopPropagation()}
+            initial={{ opacity: 0, y: 24, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 24, scale: 0.97 }}
+            transition={{ duration: 0.3 }}
           >
             <button
               className="absolute right-4 top-4 z-10 rounded-full border border-cyan/30 bg-space-base/70 p-2 text-ink-primary transition-all duration-300 hover:text-cyan hover:shadow-glow-sm"
@@ -265,9 +276,10 @@ const Portfolio = () => {
                 )}
               </div>
             </div>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       )}
+      </AnimatePresence>
     </section>
   );
 };

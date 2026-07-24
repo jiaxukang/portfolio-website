@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { motion } from 'framer-motion';
 import { AiOutlineHome, AiOutlineUser } from 'react-icons/ai';
 import { BiBook, BiMessageSquareDetail } from 'react-icons/bi';
 import { RiServiceLine } from 'react-icons/ri';
@@ -24,13 +25,20 @@ const Nav = () => {
             href={href}
             aria-label={label}
             onClick={() => setActiveNav(href)}
-            className={`flex rounded-full p-3 text-lg transition-all duration-300 ${
+            className={`relative flex rounded-full p-3 text-lg transition-colors duration-300 ${
               active
-                ? 'bg-brand-gradient text-space-base shadow-glow-sm'
-                : 'text-ink-muted hover:bg-cyan/10 hover:text-cyan hover:drop-shadow-[0_0_6px_rgba(34,211,238,0.7)]'
+                ? 'text-space-base'
+                : 'text-ink-muted hover:text-cyan hover:drop-shadow-[0_0_6px_rgba(34,211,238,0.7)]'
             }`}
           >
-            {icon}
+            {active && (
+              <motion.span
+                layoutId="nav-pill"
+                className="absolute inset-0 rounded-full bg-brand-gradient shadow-glow-sm"
+                transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+              />
+            )}
+            <span className="relative z-10">{icon}</span>
           </a>
         );
       })}

@@ -1,4 +1,5 @@
 import { BiCheck } from 'react-icons/bi';
+import { Reveal, RevealGroup } from '../common/Reveal';
 
 const services = [
   {
@@ -35,9 +36,9 @@ const Service = () => {
         <h2 className="text-gradient">Services</h2>
       </div>
 
-      <div className="grid grid-cols-2 gap-8 max-lg:grid-cols-1">
+      <RevealGroup className="grid grid-cols-2 gap-8 max-lg:grid-cols-1">
         {services.map(({ title, items }) => (
-          <article
+          <Reveal
             key={title}
             className="glass-card glass-card-hover relative overflow-hidden p-8 pt-10 before:absolute before:inset-x-0 before:top-0 before:h-[3px] before:bg-brand-gradient"
           >
@@ -50,9 +51,9 @@ const Service = () => {
                 </li>
               ))}
             </ul>
-          </article>
+          </Reveal>
         ))}
-      </div>
+      </RevealGroup>
     </section>
   );
 };

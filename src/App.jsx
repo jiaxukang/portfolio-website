@@ -1,4 +1,5 @@
 import React from 'react'
+import { MotionConfig } from 'framer-motion'
 import Header from './components/header/Header'
 import Nav from './components/nav/Nav'
 import About from './components/about/About'
@@ -10,7 +11,7 @@ import Portfolio from './components/portfolio/Portfolio'
 import Service from './components/service/Service'
 const App = () => {
   return (
-    <>
+    <MotionConfig reducedMotion="user">
         <Header />
         <Nav />
         <About />
@@ -19,7 +20,7 @@ const App = () => {
         <Portfolio />
         <Contact />
         <Footer />
-    </>
+    </MotionConfig>
   )
 }
 

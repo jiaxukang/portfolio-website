@@ -1,4 +1,5 @@
 import { BsPatchCheckFill } from "react-icons/bs";
+import { Reveal, RevealGroup } from "../common/Reveal";
 
 const groups = [
   {
@@ -40,9 +41,9 @@ const Experience = () => {
         <h2 className="text-gradient">Experience</h2>
       </div>
 
-      <div className="grid grid-cols-2 gap-8 max-lg:grid-cols-1">
+      <RevealGroup className="grid grid-cols-2 gap-8 max-lg:grid-cols-1">
         {groups.map(({ title, skills }) => (
-          <div key={title} className="glass-card p-8">
+          <Reveal key={title} className="glass-card p-8">
             <h3 className="mb-6 text-center font-display text-xl text-violet">
               {title}
             </h3>
@@ -60,9 +61,9 @@ const Experience = () => {
                 </article>
               ))}
             </div>
-          </div>
+          </Reveal>
         ))}
-      </div>
+      </RevealGroup>
     </section>
   );
 };

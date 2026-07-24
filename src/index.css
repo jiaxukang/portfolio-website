@@ -51,7 +51,7 @@
   }
 
   a {
-    color: theme('colors.cyan');
+    color: theme('colors.cyan.DEFAULT');
     transition: all 400ms ease;
   }
   a:hover {

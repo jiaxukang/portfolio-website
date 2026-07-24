@@ -1,4 +1,5 @@
 import ME from "../../assets/me-about.jpg";
+import { Reveal, RevealGroup } from "../common/Reveal";
 import { FaAward } from "react-icons/fa";
 import { TbCertificate } from "react-icons/tb";
 import { CiPassport1 } from "react-icons/ci";
@@ -37,8 +38,8 @@ const About = () => {
         <h2 className="text-gradient">About Me</h2>
       </div>
 
-      <div className="grid grid-cols-[1fr_1.2fr] items-start gap-14 max-lg:grid-cols-1">
-        <div className="mx-auto w-full max-w-sm rounded-2xl bg-brand-gradient p-[2px] shadow-neon">
+      <RevealGroup className="grid grid-cols-[1fr_1.2fr] items-start gap-14 max-lg:grid-cols-1">
+        <Reveal className="mx-auto w-full max-w-sm rounded-2xl bg-brand-gradient p-[2px] shadow-neon">
           <div className="overflow-hidden rounded-2xl">
             <img
               src={ME}
@@ -46,22 +47,24 @@ const About = () => {
               className="transition-transform duration-500 ease-out-expo hover:scale-105"
             />
           </div>
-        </div>
+        </Reveal>
 
         <div>
           <div className="grid grid-cols-2 gap-4 max-sm:grid-cols-1">
             {cards.map(({ icon, title, lines }) => (
-              <article key={title} className="glass-card glass-card-hover p-5 text-center">
-                <span className="text-2xl text-cyan drop-shadow-[0_0_8px_rgba(34,211,238,0.6)]">
-                  {icon}
-                </span>
-                <h5 className="mt-2 font-display text-base">{title}</h5>
-                {lines.map((line) => (
-                  <small key={line} className="block text-xs leading-relaxed text-ink-muted">
-                    {line}
-                  </small>
-                ))}
-              </article>
+              <Reveal key={title}>
+                <article className="glass-card glass-card-hover h-full p-5 text-center">
+                  <span className="text-2xl text-cyan drop-shadow-[0_0_8px_rgba(34,211,238,0.6)]">
+                    {icon}
+                  </span>
+                  <h5 className="mt-2 font-display text-base">{title}</h5>
+                  {lines.map((line) => (
+                    <small key={line} className="block text-xs leading-relaxed text-ink-muted">
+                      {line}
+                    </small>
+                  ))}
+                </article>
+              </Reveal>
             ))}
           </div>
 
@@ -83,7 +86,7 @@ const About = () => {
             Let's Talk
           </a>
         </div>
-      </div>
+      </RevealGroup>
     </section>
   );
 };
