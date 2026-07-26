@@ -1,5 +1,6 @@
 import ME from "../../assets/me-about.jpg";
 import { Reveal, RevealGroup } from "../common/Reveal";
+import SectionTitle from "../common/SectionTitle";
 import { FaAward } from "react-icons/fa";
 import { TbCertificate } from "react-icons/tb";
 import { CiPassport1 } from "react-icons/ci";
@@ -33,10 +34,7 @@ const cards = [
 const About = () => {
   return (
     <section id="about" className="section-shell">
-      <div className="section-heading">
-        <h5>Get To Know</h5>
-        <h2 className="text-gradient">About Me</h2>
-      </div>
+      <SectionTitle index="01" title="About Me" kicker="Get To Know" />
 
       <RevealGroup className="grid grid-cols-[1fr_1.2fr] items-start gap-14 max-lg:grid-cols-1">
         <Reveal className="mx-auto w-full max-w-sm rounded-2xl bg-brand-gradient p-[2px] shadow-neon">

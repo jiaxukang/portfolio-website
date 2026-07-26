@@ -1,14 +1,17 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { AiOutlineHome, AiOutlineUser } from 'react-icons/ai';
-import { BiBook, BiMessageSquareDetail } from 'react-icons/bi';
-import { RiServiceLine } from 'react-icons/ri';
+import { BiBriefcase, BiMessageSquareDetail } from 'react-icons/bi';
+import { RiCodeBoxLine, RiStackLine } from 'react-icons/ri';
+import { TbCertificate } from 'react-icons/tb';
 
 const links = [
   { href: '#header', icon: <AiOutlineHome />, label: 'Home' },
   { href: '#about', icon: <AiOutlineUser />, label: 'About' },
-  { href: '#experience', icon: <BiBook />, label: 'Experience' },
-  { href: '#service', icon: <RiServiceLine />, label: 'Services' },
+  { href: '#work', icon: <BiBriefcase />, label: 'Work Experience' },
+  { href: '#portfolio', icon: <RiCodeBoxLine />, label: 'Portfolio' },
+  { href: '#skills', icon: <RiStackLine />, label: 'Skills' },
+  { href: '#education', icon: <TbCertificate />, label: 'Education' },
   { href: '#contact', icon: <BiMessageSquareDetail />, label: 'Contact' },
 ];
 

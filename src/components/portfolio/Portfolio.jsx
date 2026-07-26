@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Reveal, RevealGroup } from "../common/Reveal";
+import SectionTitle from "../common/SectionTitle";
 import { AiOutlineClose } from "react-icons/ai";
 import { BsGithub } from "react-icons/bs";
 import { IoMdOpen } from "react-icons/io";
@@ -158,10 +159,7 @@ const Portfolio = () => {
 
   return (
     <section id="portfolio" className="section-shell">
-      <div className="section-heading">
-        <h5>My Recent Work</h5>
-        <h2 className="text-gradient">Portfolio</h2>
-      </div>
+      <SectionTitle index="03" title="Portfolio" kicker="My Recent Work" />
 
       <RevealGroup className="grid grid-cols-3 gap-6 max-lg:grid-cols-2 max-sm:grid-cols-1">
         {portfolioData.map((project) => {

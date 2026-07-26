@@ -3,6 +3,7 @@ import { MdOutlineEmail } from "react-icons/md";
 import { TbBrandWechat } from "react-icons/tb";
 import emailjs from "@emailjs/browser";
 import { Reveal, RevealGroup } from "../common/Reveal";
+import SectionTitle from "../common/SectionTitle";
 
 const inputClass =
   "w-full rounded-xl border border-cyan/15 bg-space-raised/60 p-4 text-ink-primary placeholder:text-ink-muted backdrop-blur-md transition-all duration-300 focus:border-cyan focus:shadow-glow-sm";
@@ -33,10 +34,7 @@ const Contact = () => {
 
   return (
     <section id="contact" className="section-shell">
-      <div className="section-heading">
-        <h5>Get In Touch</h5>
-        <h2 className="text-gradient">Contact Me</h2>
-      </div>
+      <SectionTitle index="06" title="Contact Me" kicker="Get In Touch" />
       <RevealGroup className="grid grid-cols-[1fr_1.5fr] items-start gap-10 max-lg:grid-cols-1">
         <Reveal className="flex flex-col gap-4 max-lg:flex-row max-sm:flex-col">
           <article className="glass-card glass-card-hover flex-1 p-6 text-center">

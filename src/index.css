@@ -101,16 +101,5 @@
     @apply mx-auto mt-28 w-[75%] max-lg:mt-20 max-lg:w-[86%] max-sm:w-[90%];
   }
 
-  .section-heading {
-    @apply mb-12 text-center max-sm:mb-8;
-  }
-
-  .section-heading > h5 {
-    @apply text-sm tracking-widest text-ink-muted uppercase;
-  }
-
-  .section-heading > h2 {
-    @apply mt-1 font-display text-3xl font-semibold;
-  }
 }
 

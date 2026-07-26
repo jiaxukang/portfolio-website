@@ -1,5 +1,6 @@
 import { BsPatchCheckFill } from "react-icons/bs";
 import { Reveal, RevealGroup } from "../common/Reveal";
+import SectionTitle from "../common/SectionTitle";
 
 const groups = [
   {
@@ -35,11 +36,8 @@ const groups = [
 
 const Experience = () => {
   return (
-    <section id="experience" className="section-shell">
-      <div className="section-heading">
-        <h5>What Skills I Have</h5>
-        <h2 className="text-gradient">Experience</h2>
-      </div>
+    <section id="skills" className="section-shell">
+      <SectionTitle index="04" title="Skills" kicker="What I Work With" />
 
       <RevealGroup className="grid grid-cols-2 gap-8 max-lg:grid-cols-1">
         {groups.map(({ title, skills }) => (

@@ -5,9 +5,10 @@ import { IoLogoTwitter } from "react-icons/io";
 const permalinks = [
   { href: "#header", label: "Home" },
   { href: "#about", label: "About" },
-  { href: "#experience", label: "Experience" },
-  { href: "#services", label: "Services" },
+  { href: "#work", label: "Work" },
   { href: "#portfolio", label: "Portfolio" },
+  { href: "#skills", label: "Skills" },
+  { href: "#education", label: "Education" },
   { href: "#contact", label: "Contact" },
 ];
 
