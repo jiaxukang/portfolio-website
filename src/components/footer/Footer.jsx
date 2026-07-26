@@ -1,6 +1,6 @@
-import { FaFacebookF } from "react-icons/fa";
-import { FiInstagram } from "react-icons/fi";
-import { IoLogoTwitter } from "react-icons/io";
+import { FaGithub } from "react-icons/fa";
+import { BsLinkedin } from "react-icons/bs";
+import { MdOutlineEmail } from "react-icons/md";
 
 const permalinks = [
   { href: "#header", label: "Home" },
@@ -13,9 +13,9 @@ const permalinks = [
 ];
 
 const socials = [
-  { href: "https://facebook.com", icon: <FaFacebookF />, label: "Facebook" },
-  { href: "https://instagram.com", icon: <FiInstagram />, label: "Instagram" },
-  { href: "https://twitter.com", icon: <IoLogoTwitter />, label: "Twitter" },
+  { href: "https://www.linkedin.com/in/felix-ken/", icon: <BsLinkedin />, label: "LinkedIn" },
+  { href: "https://github.com/jiaxukang", icon: <FaGithub />, label: "GitHub" },
+  { href: "mailto:kangjiaxu0605@gmail.com", icon: <MdOutlineEmail />, label: "Email" },
 ];
 
 const Footer = () => {
@@ -46,6 +46,8 @@ const Footer = () => {
             key={href}
             href={href}
             aria-label={label}
+            target="_blank"
+            rel="noreferrer"
             className="rounded-full border border-cyan/15 bg-space-raised/60 p-3 text-ink-secondary transition-all duration-300 hover:border-cyan/50 hover:text-cyan hover:shadow-glow-sm"
           >
             {icon}
