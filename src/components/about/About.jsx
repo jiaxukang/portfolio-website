@@ -1,34 +1,13 @@
 import ME from "../../assets/me-about.jpg";
 import { Reveal, RevealGroup } from "../common/Reveal";
 import SectionTitle from "../common/SectionTitle";
-import { FaAward } from "react-icons/fa";
-import { TbCertificate } from "react-icons/tb";
-import { CiPassport1 } from "react-icons/ci";
+import CountUp from "../common/CountUp";
 
-const cards = [
-  {
-    icon: <FaAward />,
-    title: "experience",
-    lines: ["3+ Years Working Experience"],
-  },
-  {
-    icon: <TbCertificate />,
-    title: "Certification",
-    lines: ["E-Commerce with .Net Core & Angular | Udemy", "Next.js 15 & React | Udemy"],
-  },
-  {
-    icon: <TbCertificate />,
-    title: "Education",
-    lines: [
-      "Bachelor of Computer Science | University of Arizona",
-      "Master of Information Technology | UniMelb",
-    ],
-  },
-  {
-    icon: <CiPassport1 />,
-    title: "485 VISA",
-    lines: ["expires in July 2028"],
-  },
+const stats = [
+  { value: 3, suffix: "+", label: "Years Experience" },
+  { value: 2, label: "Fast Promotions" },
+  { value: 14, label: "Projects Delivered" },
+  { prefix: "Top ", value: 10, suffix: "%", label: "Performance 2023" },
 ];
 
 const About = () => {
@@ -36,8 +15,8 @@ const About = () => {
     <section id="about" className="section-shell">
       <SectionTitle index="01" title="About Me" kicker="Get To Know" />
 
-      <RevealGroup className="grid grid-cols-[1fr_1.2fr] items-start gap-14 max-lg:grid-cols-1">
-        <Reveal className="mx-auto w-full max-w-sm rounded-2xl bg-brand-gradient p-[2px] shadow-neon">
+      <RevealGroup className="grid grid-cols-[0.8fr_1.2fr] items-center gap-14 max-lg:grid-cols-1">
+        <Reveal className="mx-auto w-full max-w-xs rounded-2xl bg-brand-gradient p-[2px] shadow-neon">
           <div className="overflow-hidden rounded-2xl">
             <img
               src={ME}
@@ -49,42 +28,42 @@ const About = () => {
         </Reveal>
 
         <div>
-          <div className="grid grid-cols-2 gap-4 max-sm:grid-cols-1">
-            {cards.map(({ icon, title, lines }) => (
-              <Reveal key={title}>
-                <article className="glass-card glass-card-hover h-full p-5 text-center">
-                  <span className="text-2xl text-cyan drop-shadow-[0_0_8px_rgba(34,211,238,0.6)]">
-                    {icon}
-                  </span>
-                  <h5 className="mt-2 font-display text-base">{title}</h5>
-                  {lines.map((line) => (
-                    <small key={line} className="block text-xs leading-relaxed text-ink-muted">
-                      {line}
-                    </small>
-                  ))}
-                </article>
-              </Reveal>
-            ))}
-          </div>
-
-          <p className="mt-6 text-ink-secondary">
-            Highly motivated Full-Stack Software Engineer with 3+ years'
-            experience delivering scalable applications, specialising in backend
-            development, REST APIs and system integration. Skilled at
-            modernising legacy platforms and building solutions that improve
-            data accuracy, reduce processing times and automate workflows.
-            Strong foundation in object-oriented programming, SQL, data
-            processing and recognised for adaptability, strong troubleshooting
-            and problem-solving skills and the ability to quickly learn new
-            technologies. Currently seeking full-stack developer roles to apply
-            expertise in <strong className="text-cyan">Java, C#, Python, Next.js</strong> and further
-            develop technical skills.
+          <p className="text-ink-secondary">
+            Full Stack Developer and Data Engineer with{" "}
+            <strong className="text-cyan">3+ years</strong> of professional
+            experience delivering scalable, cloud-based software and data
+            solutions. Strong background in modern backend development using{" "}
+            <strong className="text-cyan">.NET and Python</strong>, with hands-on
+            exposure to APIs, data integration pipelines, and analytics
+            platforms. Experienced working across application builds, data
+            pipelines, and cloud-native environments, with a strong focus on
+            maintainability, performance, and long-term scalability.
+            Collaborative and client-focused, with a passion for using data to
+            demonstrate real business value and improve decision-making.
           </p>
 
-          <a href="#contact" className="btn-neon mt-6">
+          <a href="#contact" className="btn-neon mt-8">
             Let's Talk
           </a>
         </div>
+      </RevealGroup>
+
+      <RevealGroup className="mt-16 grid grid-cols-4 gap-px overflow-hidden rounded-2xl border border-cyan/10 bg-cyan/10 max-sm:grid-cols-2">
+        {stats.map(({ prefix, value, suffix, label }) => (
+          <Reveal
+            key={label}
+            className="bg-space-base/80 px-4 py-8 text-center backdrop-blur-sm"
+          >
+            <p className="font-display text-4xl font-semibold text-gradient max-sm:text-3xl">
+              {prefix}
+              <CountUp to={value} />
+              {suffix}
+            </p>
+            <p className="mt-2 text-xs uppercase tracking-widest text-ink-muted">
+              {label}
+            </p>
+          </Reveal>
+        ))}
       </RevealGroup>
     </section>
   );

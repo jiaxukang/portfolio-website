@@ -2,9 +2,9 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Reveal, RevealGroup } from "../common/Reveal";
 import SectionTitle from "../common/SectionTitle";
-import { AiOutlineClose } from "react-icons/ai";
 import { BsGithub } from "react-icons/bs";
 import { IoMdOpen } from "react-icons/io";
+import { HiArrowUpRight } from "react-icons/hi2";
 import g1 from "../../assets/g1.jpg";
 import g2 from "../../assets/g9.jpg";
 import g3 from "../../assets/g3.jpg";
@@ -13,271 +13,207 @@ import g5 from "../../assets/g5.jpg";
 import g6 from "../../assets/g6.jpg";
 import g7 from "../../assets/g7.jpg";
 import g8 from "../../assets/g8.jpg";
-import g10 from "../../assets/g10.png";
 import g11 from "../../assets/g11.png";
+import g10 from "../../assets/g10.png";
 import g12 from "../../assets/g12.png";
 import g13 from "../../assets/g13.png";
 import g15 from "../../assets/g15.png";
 import g16 from "../../assets/g16.png";
-const portfolioData = [
+
+const featured = [
   {
-    id: 9,
     image: g10,
-    title: "Jade.io - Legislation Ingestion System",
-    website: "https://jade.io",
-    demo: "https://jade.io",
-    description:
-      "Backend optimisation with Java, Spring, PostgreSQL. Automated multi-state tracking with Selenium and Docker.",
+    title: "Jade — Legislation Ingestion System",
+    outcome: "Backend optimisation that improved data accuracy **30x**, with Selenium + Dockerised AWS pipelines automating multi-state tracking for downstream research tools.",
+    tech: ["Java", "Spring", "PostgreSQL", "Selenium", "Docker", "AWS"],
+    site: "https://jade.io",
   },
   {
-    id: 10,
-    image: g11,
-    title: "NDFV Benchbook - Legal Research Platform",
-    website: "https://dfvbenchbook.aija.org.au/",
-    demo: "https://dfvbenchbook.aija.org.au/",
-    description:
-      "Full-stack development with Next.js and advanced content management.",
-  },
-  {
-    id: 11,
     image: g12,
-    title: "BFSLA - Member Management Platform",
-    website: "https://dfvbenchbook.aija.org.au/",
-    demo: "https://dfvbenchbook.aija.org.au/",
-    description:
-      "Full-stack with Next.js, Supabase, Sanity CMS, and Stripe payment integration. Processed $30K in first month.",
+    title: "BFSLA — Member Management Platform",
+    outcome: "Full-stack member management with secure Stripe payments, **processing $30K in the first month**.",
+    tech: ["Next.js", "Supabase", "Sanity CMS", "Stripe"],
+    site: "https://www.bfsla.org/home",
   },
   {
-    id: 12,
     image: g15,
-    title: "Delambre - Digital Legal Document Processing Engine",
-    website: "https://github.com/jiaxukang",
-    demo: "https://github.com/jiaxukang",
-    jug: false,
-    demos: true,
-    description:
-      "Java Spring Boot document processing with Apache POI. Cut conversion time from 24h to 1h. (Backend Engine, no UI)",
+    title: "Delambre — Document Processing Engine",
+    outcome: "Document processing engine that cut conversion time from **24h to 1h** and improved data consistency by **95%**.",
+    tech: ["Java Spring Boot", "Apache POI", "Spring Batch", "PostgreSQL"],
+    note: "Backend engine, no UI",
+    repo: "https://github.com/jiaxukang",
   },
   {
-    id: 13,
     image: g13,
-    title: "Do Job Now - Job Management System",
-    website: "https://www.dojobnow.com/",
-    demo: "https://www.dojobnow.com/",
-    jug: true,
-    demos: true,
-    description:
-      "Python FastAPI, PostgreSQL, Vue.js. Integrations with Stripe, Xero, ClickSend, and AWS.",
+    title: "Do Job Now — Job Management System",
+    outcome: "Full-stack job platform with advanced permissions and automated financial reporting, cutting manual reconciliation time by **40%**.",
+    tech: ["Python", "FastAPI", "PostgreSQL", "Docker", "Kubernetes", "Angular"],
+    site: "https://www.dojobnow.com/",
   },
   {
-    id: 14,
     image: g16,
-    title: "Skinet - E-commerce Platform",
-    jug: true,
-    website: "https://github.com/jiaxukang/ECommerceWebsite",
+    title: "Skinet — E-commerce Platform",
+    outcome: "Production-ready e-commerce system on Clean Architecture: **100% feature completion**, **60% faster** page loads, **40% fewer** DB calls and **15+ REST APIs**.",
+    tech: ["C#", "ASP.NET Core", "Angular", "SQL Server", "Azure", "Redis"],
+    badge: "Personal Project",
+    repo: "https://github.com/jiaxukang/ECommerceWebsite",
     demo: "https://skinet-felix.azurewebsites.net/",
-    description:
-      "C# ASP.NET Core, Angular, MSSQL, Redis. Clean Architecture with 60% faster page loads.",
-  },
-  {
-    id: 1,
-    image: g2,
-    title: "Take out mobile app (Mobile size)",
-    website: "https://github.com/jiaxukang/Take-out-app-optimal",
-    demo: "http://takeout.codekang.live/takeout/index.html",
-    jug: true,
-  },
-  {
-    id: 2,
-    image: g1,
-    title: "Soon Metaverse website",
-    website: "",
-    demo: "https://soonmetaverse.com/",
-  },
-  {
-    id: 6,
-    image: g6,
-    title: "Defence Tower Game",
-    website: "https://github.com/jiaxukang/DefenceTower",
-    demo: "https://www.youtube.com/watch?v=OLFFdOKLEz0",
-    jug: true,
-  },
-  {
-    id: 4,
-    image: g4,
-    title: "Tripal Andriod App",
-    website: "",
-    demo: "https://www.youtube.com/watch?v=lRNR12sU9JU",
-  },
-  {
-    id: 5,
-    image: g5,
-    title: "Linked Game",
-    website: "https://github.com/jiaxukang/LinkedGame",
-    demo: "https://jiaxukang.github.io/LinkedGame/play.html",
-    jug: true,
-  },
-  {
-    id: 3,
-    image: g3,
-    title: "Library Management System",
-    website: "https://github.com",
-    demo: "https://www.youtube.com/watch?v=UEuPcORPjZM",
-  },
-  {
-    id: 7,
-    image: g7,
-    title: "P2P Dowlnoad Application",
-    website: "https://github.com/jiaxukang/P2PFileTransfer",
-    demo: "https://github.com",
-    jug: true,
-    demos: true,
-  },
-  {
-    id: 8,
-    image: g8,
-    title: "White Board Application",
-    website: "https://github.com/jiaxukang/WhiteBoard",
-    demo: "https://github.com",
-    jug: true,
-    demos: true,
   },
 ];
+
+const more = [
+  { image: g11, title: "NDFV Benchbook — Legal Research Platform", demo: "https://dfvbenchbook.aija.org.au/" },
+  { image: g2, title: "Take-out Mobile App", repo: "https://github.com/jiaxukang/Take-out-app-optimal", demo: "http://takeout.codekang.live/takeout/index.html" },
+  { image: g1, title: "Soon Metaverse Website", demo: "https://soonmetaverse.com/" },
+  { image: g6, title: "Defence Tower Game", repo: "https://github.com/jiaxukang/DefenceTower", demo: "https://www.youtube.com/watch?v=OLFFdOKLEz0" },
+  { image: g4, title: "Tripal Android App", demo: "https://www.youtube.com/watch?v=lRNR12sU9JU" },
+  { image: g5, title: "Linked Game", repo: "https://github.com/jiaxukang/LinkedGame", demo: "https://jiaxukang.github.io/LinkedGame/play.html" },
+  { image: g3, title: "Library Management System", demo: "https://www.youtube.com/watch?v=UEuPcORPjZM" },
+  { image: g7, title: "P2P Download Application", repo: "https://github.com/jiaxukang/P2PFileTransfer" },
+  { image: g8, title: "White Board Application", repo: "https://github.com/jiaxukang/WhiteBoard" },
+];
+
+const highlight = (text) =>
+  text.split("**").map((part, i) =>
+    i % 2 ? (
+      <strong key={i} className="font-semibold text-cyan">
+        {part}
+      </strong>
+    ) : (
+      part
+    )
+  );
+
+const LinkButtons = ({ site, demo, repo }) => (
+  <div className="mt-6 flex flex-wrap gap-3">
+    {site && (
+      <a href={site} target="_blank" rel="noreferrer" className="btn-neon flex items-center gap-2 px-4 py-2 text-sm">
+        <HiArrowUpRight /> Live Site
+      </a>
+    )}
+    {demo && (
+      <a href={demo} target="_blank" rel="noreferrer" className="btn-neon flex items-center gap-2 px-4 py-2 text-sm">
+        <IoMdOpen /> Live Demo
+      </a>
+    )}
+    {repo && (
+      <a href={repo} target="_blank" rel="noreferrer" className="btn-ghost flex items-center gap-2 px-4 py-2 text-sm">
+        <BsGithub /> GitHub
+      </a>
+    )}
+  </div>
+);
+
 const Portfolio = () => {
-  const [dialogOpen, setDialogOpen] = useState(false);
-  const [selectedProject, setSelectedProject] = useState(null);
-
-  const openDialog = (project) => {
-    setSelectedProject(project);
-    setDialogOpen(true);
-  };
-
-  const closeDialog = () => {
-    setDialogOpen(false);
-    setTimeout(() => setSelectedProject(null), 300);
-  };
+  const [showMore, setShowMore] = useState(false);
 
   return (
     <section id="portfolio" className="section-shell">
       <SectionTitle index="03" title="Portfolio" kicker="My Recent Work" />
 
-      <RevealGroup className="grid grid-cols-3 gap-6 max-lg:grid-cols-2 max-sm:grid-cols-1">
-        {portfolioData.map((project) => {
-          const { id, image, title, website, demo, jug, demos, description } =
-            project;
-          return (
-            <Reveal key={id}>
-            <article
-              className="glass-card glass-card-hover group h-full p-4"
-              onClick={() => description && openDialog(project)}
-              style={{ cursor: description ? "pointer" : "default" }}
-            >
-              <div className="overflow-hidden rounded-xl">
-                <img
-                  src={image}
-                  alt={title}
-                  loading="lazy"
-                  className="aspect-[4/3] transition-transform duration-500 ease-out-expo group-hover:scale-105"
-                />
-              </div>
-              <h3 className="mt-4 font-display text-base leading-snug">{title}</h3>
-              <div className="mt-4 flex gap-3">
-                {jug ? (
-                  <a
-                    href={website}
-                    className="btn-ghost flex items-center gap-2 px-4 py-2 text-sm"
-                    target="_blank"
-                    rel="noreferrer"
-                    onClick={(e) => e.stopPropagation()}
-                  >
-                    <BsGithub /> Github
-                  </a>
-                ) : (
-                  ""
-                )}
-                {!demos ? (
-                  <a
-                    href={demo}
-                    className="btn-neon flex items-center gap-2 px-4 py-2 text-sm"
-                    target="_blank"
-                    rel="noreferrer"
-                    onClick={(e) => e.stopPropagation()}
-                  >
-                    <IoMdOpen /> Live Demo
-                  </a>
-                ) : (
-                  ""
-                )}
-              </div>
-            </article>
-            </Reveal>
-          );
-        })}
-      </RevealGroup>
-
-      {/* Dialog/Modal */}
-      <AnimatePresence>
-      {dialogOpen && selectedProject && (
-        <motion.div
-          className="fixed inset-0 z-30 flex items-center justify-center bg-space-base/80 p-4 backdrop-blur-sm"
-          onClick={closeDialog}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-        >
-          <motion.div
-            className="glass-card relative w-full max-w-2xl overflow-hidden shadow-neon"
-            onClick={(e) => e.stopPropagation()}
-            initial={{ opacity: 0, y: 24, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 24, scale: 0.97 }}
-            transition={{ duration: 0.3 }}
+      <div className="flex flex-col gap-20 max-lg:gap-14">
+        {featured.map((project, i) => (
+          <Reveal
+            key={project.title}
+            className={`grid grid-cols-2 items-center gap-10 max-lg:grid-cols-1 max-lg:gap-6 ${
+              i % 2 ? "" : ""
+            }`}
           >
-            <button
-              className="absolute right-4 top-4 z-10 rounded-full border border-cyan/30 bg-space-base/70 p-2 text-ink-primary transition-all duration-300 hover:text-cyan hover:shadow-glow-sm"
-              onClick={closeDialog}
-              aria-label="Close"
-            >
-              <AiOutlineClose />
-            </button>
-
-            <div className="max-h-[50vh] overflow-hidden">
-              <img src={selectedProject.image} alt={selectedProject.title} />
+            <div className={`overflow-hidden rounded-2xl border border-cyan/10 shadow-card ${i % 2 ? "lg:order-2" : ""}`}>
+              <img
+                src={project.image}
+                alt={project.title}
+                loading="lazy"
+                className="aspect-[16/10] w-full transition-transform duration-700 ease-out-expo hover:scale-105"
+              />
             </div>
 
-            <div className="p-6">
-              <h2 className="font-display text-2xl text-gradient">{selectedProject.title}</h2>
-              <p className="mt-3 text-sm text-ink-secondary">
-                {selectedProject.description}
+            <div className={i % 2 ? "lg:order-1" : ""}>
+              {project.badge && (
+                <span className="mb-3 inline-block rounded-full border border-violet/30 bg-violet/10 px-3 py-1 text-xs uppercase tracking-widest text-violet">
+                  {project.badge}
+                </span>
+              )}
+              <h3 className="font-display text-2xl font-semibold max-sm:text-xl">
+                {project.title}
+              </h3>
+              <p className="mt-4 text-sm leading-relaxed text-ink-secondary">
+                {highlight(project.outcome)}
               </p>
-
-              <div className="mt-6 flex gap-3">
-                {selectedProject.jug && (
-                  <a
-                    href={selectedProject.website}
-                    className="btn-ghost flex items-center gap-2"
-                    target="_blank"
-                    rel="noreferrer"
+              {project.note && (
+                <p className="mt-2 text-xs italic text-ink-muted">{project.note}</p>
+              )}
+              <ul className="mt-5 flex flex-wrap gap-2">
+                {project.tech.map((t) => (
+                  <li
+                    key={t}
+                    className="rounded-full border border-cyan/15 bg-space-raised/60 px-3 py-1 text-xs text-ink-secondary"
                   >
-                    <BsGithub /> View on Github
-                  </a>
-                )}
-                {!selectedProject.demos && (
-                  <a
-                    href={selectedProject.demo}
-                    className="btn-neon flex items-center gap-2"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <IoMdOpen /> Live Demo
-                  </a>
-                )}
-              </div>
+                    {t}
+                  </li>
+                ))}
+              </ul>
+              <LinkButtons site={project.site} demo={project.demo} repo={project.repo} />
             </div>
-          </motion.div>
-        </motion.div>
-      )}
-      </AnimatePresence>
+          </Reveal>
+        ))}
+      </div>
+
+      <div className="mt-20 max-lg:mt-14">
+        <button
+          onClick={() => setShowMore((v) => !v)}
+          className="mx-auto flex items-center gap-2 rounded-full border border-cyan/25 bg-space-raised/50 px-6 py-3 text-sm text-ink-secondary backdrop-blur-md transition-all duration-300 hover:border-cyan/50 hover:text-cyan hover:shadow-glow-sm"
+        >
+          {showMore ? "Hide" : "More Projects"}
+          <motion.span animate={{ rotate: showMore ? 180 : 0 }} transition={{ duration: 0.3 }}>
+            ↓
+          </motion.span>
+        </button>
+
+        <AnimatePresence initial={false}>
+          {showMore && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+              className="overflow-hidden"
+            >
+              <RevealGroup className="mt-10 grid grid-cols-3 gap-6 max-lg:grid-cols-2 max-sm:grid-cols-1">
+                {more.map((project) => (
+                  <Reveal key={project.title}>
+                    <article className="glass-card glass-card-hover group h-full overflow-hidden">
+                      <div className="overflow-hidden">
+                        <img
+                          src={project.image}
+                          alt={project.title}
+                          loading="lazy"
+                          className="aspect-[4/3] w-full transition-transform duration-500 ease-out-expo group-hover:scale-105"
+                        />
+                      </div>
+                      <div className="p-4">
+                        <h4 className="font-display text-sm leading-snug">{project.title}</h4>
+                        <div className="mt-3 flex gap-3 text-lg text-ink-muted">
+                          {project.repo && (
+                            <a href={project.repo} target="_blank" rel="noreferrer" aria-label={`${project.title} GitHub`} className="transition-colors hover:text-cyan">
+                              <BsGithub />
+                            </a>
+                          )}
+                          {project.demo && (
+                            <a href={project.demo} target="_blank" rel="noreferrer" aria-label={`${project.title} demo`} className="transition-colors hover:text-cyan">
+                              <IoMdOpen />
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    </article>
+                  </Reveal>
+                ))}
+              </RevealGroup>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
     </section>
   );
 };

@@ -13,8 +13,11 @@ export const RevealGroup = ({ children, className }) => (
   </motion.div>
 );
 
-export const Reveal = ({ children, className, ...rest }) => (
-  <motion.div className={className} variants={fadeUp} {...rest}>
-    {children}
-  </motion.div>
-);
+export const Reveal = ({ children, className, as = 'div', ...rest }) => {
+  const Component = motion[as];
+  return (
+    <Component className={className} variants={fadeUp} {...rest}>
+      {children}
+    </Component>
+  );
+};
